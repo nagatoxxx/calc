@@ -1,0 +1,28 @@
+cabal-version:   3.14
+name:            calc
+version:         0.1.0.0
+build-type:      Simple
+
+common defaults
+    ghc-options: -Wall
+
+library
+    import:           defaults
+    hs-source-dirs:   src
+    build-depends:    base,
+                      mtl,
+                      microlens,
+                      microlens-th,
+                      microlens-mtl
+    exposed-modules:  Common,
+                      Lexer.Monad,
+                      Lexer.Rules,
+                      Lexer.Token
+
+executable calc
+    import:           defaults
+    main-is:          Main.hs
+    build-depends:    base,
+                      calc
+    hs-source-dirs:   app
+    default-language: Haskell2010

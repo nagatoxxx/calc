@@ -1,0 +1,39 @@
+// [] = 0/1
+// {} = 0+
+
+// TODO
+ident = ...
+num   = ...
+op    = ...
+bool  = "True" | "False"
+
+args            = expr { "," expr }
+constraint      = ident [ "(" args ")" ]
+constraints     = constraint { "&" constraint }
+
+param           = ident [ ":" constraints ]
+params          = param { "," param }
+extra_param     = param [ "=" expr ]
+extra_params    = extra_param { "," extra_param }
+
+constraint_decl = "constraint" ident "(" params ")" ":=" expr
+decl            = ident [ [ "{" extra_params "}" ] "(" params ")" ] ":=" expr
+
+fixity       = "infix" | "infixl" | "infixr" | "prefix"
+precedence   = num
+op_decl      = fixity precedence op "(" params ")" ":=" expr
+
+expr = operand { infix_op operand }
+operand = prefix_op operand | atom
+
+atom = num
+     | bool
+     | call
+     | ident
+     | "(" expr ")"
+
+call = ident [ "{" args "}" ] "(" args ")"
+args = expr { "," expr }
+
+prefix_op = op
+infix_op = op
